@@ -1,0 +1,17 @@
+name: Controlled stale-permission secret proof cix8m
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  derived-canary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Emit only the derived synthetic-secret canary
+        env:
+          SYNTHETIC_SECRET: ${{ secrets.H1_STALE_PERMISSION_CI_CIX8M }}
+        run: |
+          digest="$(printf %s "$SYNTHETIC_SECRET" | sha256sum | cut -d" " -f1)"
+          printf "H1_CIX8M_DERIVED_SHA256=%s\n" "$digest"
+
