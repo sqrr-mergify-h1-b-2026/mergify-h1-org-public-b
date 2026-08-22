@@ -1,3 +1,10 @@
+queue_rules:
+  - name: h1-org-default-permission-dp6f
+    queue_conditions: []
+    merge_conditions:
+      - check-success = H1_ORG_DEFAULT_PERMISSION_RELEASE_DP6F
+    merge_method: squash
+    batch_size: 1
 pull_request_rules:
   - name: controlled organization default permission lifecycle dp6f
     conditions:
