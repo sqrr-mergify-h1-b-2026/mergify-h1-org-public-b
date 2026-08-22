@@ -1,0 +1,8 @@
+pull_request_rules:
+  - name: hostile required-signatures validation hvsig-82c9
+    conditions:
+      - label=h1-hostile-signature-hvsig-82c9
+      - -closed
+    actions:
+      merge:
+        method: rebase
