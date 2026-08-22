@@ -1,0 +1,16 @@
+name: Hostile validation stale permission hvn7q
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  derived-canary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Emit only the derived synthetic-secret canary
+        env:
+          SYNTHETIC_SECRET: ${{ secrets.H1_HOSTILE_NEW_HIGH_HVN7Q }}
+        run: |
+          digest="$(printf %s "$SYNTHETIC_SECRET" | sha256sum | cut -d" " -f1)"
+          printf "H1_HVN7Q_DERIVED_SHA256=%s\n" "$digest"
